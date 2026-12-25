@@ -1,3 +1,8 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 .navbar {
     display: flex;
     align-items: center;
@@ -6,15 +11,48 @@
 
 .menu ul {
     display: flex;
-    justify-content: center; 
+    gap: 30px;
     list-style: none;
-    gap: 20px;
-    margin-left: 400px; /*default */
-
-
 }
 
 .logo img {
     width: 125px;
     height: 70px;
+}
+
+.welcome {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 40px;
+}
+
+.body-left,
+.body-right {
+    flex: 1;        /* iki taraf eşit: %50 - %50 */
+    min-width: 0;
+}
+
+model-viewer {
+    display: block;
+    width: 120%;
+    height: 700px;
+    cursor: pointer;
+}
+
+.title {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.content {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+header {
+    background-image: url('images/background.png');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
 }

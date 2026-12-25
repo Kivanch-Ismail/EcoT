@@ -1,44 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eco-Tech</title>
     <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
   <div class="main">
-    <div class="navbar">
+    <header>
 
-    <div class="icon">
-       <div class="logo">
-         <img src="image.png" alt="Eco-Tech logo">
-       </div>
-    </div>
+      <div class="navbar">
+        <div class="logo">
+          <img src="images\logo.png" alt="Eco-Tech logo">
+        </div>
+        <div class="menu">
+          <ul>
+            <li><a href="#">Начало</a></li>
+            <li><a href="#">За нас</a></li>
+            <li><a href="#">Модели</a></li>
+            <li><a href="#">Контакти</a></li>
+          </ul>
+        </div>
+      </div>
 
-    <div class="menu">
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-    </div>
-    </div>
-    <div class="body">
-      <div class="body-left">
-       <div class="title"> <h2>Welcome to Eco-Tech</h2> </div>
-       <div class="description">
-         <p>
-  Вярваме, че бъдещето ни ще бъде изпълнено с нови технологии и иновации, затова ще имаме нужда от надеждни източници на информация, които да ни помагат да ги разбираме по-лесно и достъпно. Именно затова създадохме ЕкоТех — за да ви предоставяме подробна, полезна и разбираема информация за света на електрическите автомобили.
-</p>
+      <div class="body">
+        <div class="welcome">
+          <div class="body-left">
+            <div class="title">
+              <h2>ЕкоТех: пътят към електрическото бъдеще</h2>
+            </div>
+            <div class="content">
+              <p>Предоставяме ви полезна и разбираема информация за електромобилите, за да изберете най-подходящия за вас и вашите близки. Електрическата мобилност е стъпка към по-чисто, по-умно и по-устойчиво бъдеще.</p>
+            </div>
+          </div>
 
-<p>
-  Нашата цел е да ви помогнем да се ориентирате сред различните модели, технологии и възможности, за да изберете най-подходящия автомобил за вас и вашите близки. За нас електрическата мобилност не е просто тенденция — тя е стъпка към по-чисто, по-умно и по-устойчиво бъдеще.
-</p>
-       </div>
-    </div>
-    </div>
-  </div>
+          <div class="body-right">
+            <model-viewer
+                  id="car"
+                  src="assets/source/Tesla_Cybertruck.glb"
+                  alt="Tesla Cybertruck 3D модел"
+                  camera-orbit="210deg 80deg 80%"
+                  interaction-prompt="none"
+                  disable-zoom
+                  shadow-intensity="1">
+             </model-viewer>
+          </div>
+
+        </div> <!-- welcome -->
+      </div> <!-- body -->
+    </header> <!-- header -->
+  </div> <!-- main -->
 </body>
+<script src="script.js"></script>
 </html>
