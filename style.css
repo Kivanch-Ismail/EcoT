@@ -18,8 +18,8 @@
 }
 
 .logo img {
-    width: 125px;
-    height: 70px;
+    width: 70px;
+    height: 50px;
 }
 
 .welcome {
@@ -83,4 +83,21 @@ header {
 .learn-models:hover {
   background-color: #223A33; /* Darker green */
   color: #E8ECEA;
+}
+.learn-more{
+    background-color: #b0b8ba;
+    color: white;
+    margin-top: 40px;
+    margin-left: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: rgba(1182, 168, 132, 0.45);
+    box-shadow: 0 0 10px rgba(255, 230, 170, 0.8),
+                    0 0 30px rgba(255, 210, 130, 0.6);
+        transition: box-shadow 0.3s;
+        cursor: pointer;
+}
+.learn-more:hover {
+    background-color: #8c8c8c; /* Darker gray */
+    color: #E8ECEA;
 }
