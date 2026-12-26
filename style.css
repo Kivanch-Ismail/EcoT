@@ -1,7 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Manrope", sans-serif;
 }
 .navbar {
     display: flex;
@@ -29,26 +32,22 @@
     gap: 40px;
     padding: 0 40px;
 }
-
 .body-left,
 .body-right {
-    flex: 1;        /* iki taraf eşit: %50 - %50 */
+    flex: 1;
     min-width: 0;
 }
-
-#car {
-  position: absolute;
-  left: 50%;
-  top: 34%;
-  width: 50%;
-  height: 50%;
-  z-index: 1;
-  background: transparent;
+model-viewer {
+    display: block;
+    width: 120%;
+    height: 700px;
+    cursor: pointer;
 }
-
-h1 { font-family: 'Times New Roman', serif; font-size: 4vw;
-     line-height: 1; color: #ede8d0; margin-bottom: 30px; }
-
+.title {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
 .content {
     font-size: 20px;
     line-height: 1.2;
@@ -56,7 +55,7 @@ h1 { font-family: 'Times New Roman', serif; font-size: 4vw;
      padding-right: 50px;
 }
 
-header {
+header{
     background-image: url('images/background.png');
     background-size: cover;
     background-position: center;
