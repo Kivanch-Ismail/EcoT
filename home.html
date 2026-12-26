@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Tech</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="navbar.css" />
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <div class="main">
+      <header>
+        <div class="navbar">
+            <img src="images\logo.png" alt="Eco-Tech logo" />
+          <nav class="desktop-nav">
+            <ul>
+              <li><a href="home.html">Начало</a></li>
+              <li><a href="about-us.html">За нас</a></li>
+              <li><a href="models.html">Модели</a></li>
+              <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="body">
+          <div class="welcome">
+            <div class="body-left">
+              <div class="title">
+                <h2>ЕкоТех: пътят към електрическото бъдеще</h2>
+              </div>
+              <div class="content">
+                <p>
+                  Предоставяме ви полезна и разбираема информация за
+                  електромобилите, за да изберете най-подходящия за вас и вашите
+                  близки. Електрическата мобилност е стъпка към по-чисто,
+                  по-умно и по-устойчиво бъдеще.
+                </p>
+              </div>
+            </div>
+
+            <div class="body-right">
+              <model-viewer
+                id="car"
+                src="assets/source/Tesla_Cybertruck.glb"
+                alt="Tesla Cybertruck 3D модел"
+                camera-orbit="210deg 80deg 80%"
+                interaction-prompt="none"
+                disable-zoom
+                shadow-intensity="1"
+              >
+              </model-viewer>
+            </div>
+          </div>
+          <!-- welcome -->
+        </div>
+        <!-- body -->
+      </header>
+      <!-- header -->
+    </div>
+    <!-- main -->
+  </body>
+  <script src="script.js"></script>
+</html>

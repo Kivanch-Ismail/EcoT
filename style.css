@@ -1,45 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Manrope", sans-serif;
 }
-.navbar {
-    display: flex;
-    align-items: center;
-    margin-left: 40px;
-}
-
-.menu ul {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-}
-
-.logo img {
-    width: 125px;
-    height: 70px;
-}
-
 .welcome {
     display: flex;
     align-items: center;
     gap: 40px;
     padding: 0 40px;
 }
-
 .body-left,
 .body-right {
-    flex: 1;        /* iki taraf eşit: %50 - %50 */
+    flex: 1;
     min-width: 0;
 }
-
 model-viewer {
     display: block;
     width: 120%;
     height: 700px;
     cursor: pointer;
 }
-
 .title {
     font-size: 50px;
     font-weight: bold;
@@ -50,7 +33,7 @@ model-viewer {
     line-height: 1.5;
 }
 
-header {
+header{
     background-image: url('images/background.png');
     background-size: cover;
     background-position: center;
