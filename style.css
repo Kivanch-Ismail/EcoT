@@ -9,6 +9,7 @@
 .welcome {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 40px;
     padding: 0 40px;
 }
@@ -30,7 +31,9 @@ model-viewer {
 }
 .content {
     font-size: 20px;
-    line-height: 1.5;
+    line-height: 1.2;
+     color: rgb(255, 255, 255);
+     padding-right: 50px;
 }
 
 header{
@@ -38,4 +41,26 @@ header{
     background-size: cover;
     background-position: center;
     height: 100vh;
+    width: 100%;
+}
+.body-left {
+    margin-top: 120px;
+    margin-left: 80px;
+    letter-spacing: 1px;
+}
+.learn-models {
+  background-color: #182924; /* Green */
+  color: white;
+  margin-top: 40px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: rgba(1182, 168, 132, 0.45);
+  box-shadow: 0 0 10px rgba(255, 230, 170, 0.8),
+                0 0 30px rgba(255, 210, 130, 0.6);
+    transition: box-shadow 0.3s;
+    cursor: pointer;
+}
+.learn-models:hover {
+  background-color: #223A33; /* Darker green */
+  color: #E8ECEA;
 }

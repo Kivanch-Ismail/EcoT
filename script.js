@@ -1,23 +1,24 @@
-const car = document.getElementById('car');
-const start = '100deg 80deg';   // açı, yükseklik, uzaklık
+const viewer = document.querySelector("#car");
 
-// Başlangıç konumu ve boyutu
-let x = 0, y = 0, size = 1;
-let lastX, lastY, dragging = false;
+// Kendi textures/ klasöründeki dosya adlarına göre eşleştir
+const TEXTURE_MAP = {
+  // Örnek: "Body": "assets/source/textures/body_albedo.png",
+};
 
-const selected = () => car.classList.contains('selected');
-const rotating = () => car.hasAttribute('camera-controls');
+viewer.addEventListener("load", async () => {
+  const materials = viewer.model.materials;
 
-// Konumu ve boyutu uygula
-function apply() {
-  car.style.translate = `${x}px ${y}px`;
-  car.style.scale = size;
-}
+  console.table(
+    materials.map((material, index) => ({
+      index,
+      name: material.name,
+      hasBaseColorTexture: Boolean(material.pbrMetallicRoughness.baseColorTexture.texture),
+    }))
+  );
 
-// Kaydet
-function save() {
-  localStorage.setItem('car', JSON.stringify({ x, y, size }));
-}
+  for (const material of materials) {
+    const texturePath = TEXTURE_MAP[material.name];
+    if (!texturePath) continue;
 
 // Kayıtlı konumu yükle
 try {
@@ -102,4 +103,12 @@ document.querySelectorAll('.desktop-nav li').forEach((item) => {
   item.addEventListener('pointerleave', () => {
     link.style.transform = '';
   });
+});
+    try {
+      const texture = await viewer.createTexture(texturePath);
+      material.pbrMetallicRoughness.baseColorTexture.setTexture(texture);
+    } catch (error) {
+      console.error(`Texture yüklenemedi (${material.name}):`, error);
+    }
+  }
 });
