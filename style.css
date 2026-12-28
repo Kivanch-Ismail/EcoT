@@ -1,25 +1,11 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-.navbar {
-    display: flex;
-    align-items: center;
-    margin-left: 40px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 
-.menu ul {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-    justify-content: center;
-    flex-direction: row;
-}
-
-.logo img {
-    width: 70px;
-    height: 50px;
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Manrope", sans-serif;
+  color: white
 }
 
 .welcome {
