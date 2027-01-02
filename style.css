@@ -28,16 +28,34 @@
   top: 34%;
   width: 50%;
   height: 50%;
-  z-index: 1;
+  z-index: 10;
   background: transparent;
+  pointer-events: none;
 }
 
-h1 { font-family: 'Times New Roman', serif; font-size: 4vw;
-     line-height: 1; color: #ede8d0; margin-bottom: 30px; }
+.car-section {
+  min-height: 100vh;
+  background: #16211d;
+}
+
+h1 {
+  font-size: 4vw;
+  line-height: 1;
+  color: #ede8d0;
+  margin-bottom: 30px;
+}
+
+h1 .brand-white {
+  color: #ffffff;
+}
+
+h1 .accent-cream {
+  color: #f5f5dc;
+}
 
 .content {
-    font-size: 20px;
-    line-height: 1.2;
+    font-size: 16px;
+    line-height: 1.5;
      color: rgb(255, 255, 255);
      padding-right: 50px;
 }
@@ -53,6 +71,7 @@ header {
     margin-top: 120px;
     margin-left: 80px;
     letter-spacing: 1px;
+    padding-right: 70px;
 }
 .learn-models {
   background-color: #182924; /* Green */
