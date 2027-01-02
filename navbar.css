@@ -16,6 +16,11 @@ header{
     width: 120px;
     margin-left: 40px;
 }
+.navbar img{
+    height: 60px;
+    width: 120px;
+    margin-left: 40px;
+}
 .desktop-nav ul{
     display: flex;
     justify-content: space-between;

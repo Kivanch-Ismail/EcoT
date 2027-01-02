@@ -1,40 +1,65 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Manrope", sans-serif;
-    color: white
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Manrope", sans-serif;
+  color: white
 }
 .welcome {
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 40px;
+    padding: 0 40px;
 }
+
 .body-left,
 .body-right {
-    flex: 1;
+    flex: 1;        /* iki taraf eşit: %50 - %50 */
     min-width: 0;
 }
-model-viewer {
-    display: block;
-    width: 120%;
-    height: 700px;
-    cursor: pointer;
+
+#car {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 50%;
+  height: 50%;
+  z-index: 10;
+  background: transparent;
+  pointer-events: none;
 }
-.title {
-    font-size: 50px;
-    font-weight: bold;
-    margin-bottom: 20px;
+
+.car-section {
+  min-height: 100vh;
+  background: #16211d;
 }
+
+h1 {
+  font-size: 4vw;
+  line-height: 1;
+  color: #ede8d0;
+  margin-bottom: 30px;
+}
+
+h1 .brand-white {
+  color: #ffffff;
+}
+
+h1 .accent-cream {
+  color: #f5f5dc;
+}
+
 .content {
-    font-size: 20px;
-    line-height: 1.2;
+    font-size: 16px;
+    line-height: 1.5;
      color: rgb(255, 255, 255);
      padding-right: 50px;
 }
 
-header{
+header {
     background-image: url('images/background.png');
     background-size: cover;
     background-position: center;
@@ -42,14 +67,14 @@ header{
     width: 100%;
 }
 .body-left {
+    margin-top: 120px;
     margin-left: 80px;
     letter-spacing: 1px;
-}
-.body-left > h1{
-    margin-bottom: 50px;
+    padding-right: 70px;
 }
 .learn-models {
   background-color: #182924; /* Green */
+  color: white;
   margin-top: 40px;
   padding: 10px 20px;
   border-radius: 20px;
@@ -64,7 +89,7 @@ header{
   color: #E8ECEA;
 }
 .learn-more{
-    background-color: #717171;
+    background-color: #b0b8ba;
     color: white;
     margin-top: 40px;
     margin-left: 20px;
