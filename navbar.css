@@ -8,18 +8,22 @@ header{
     align-items: center;
     margin: 10px;
 }
-.navbar img{
-    height: 50px;
-    width: 90px;
+.navbar.compact {
+     --ball: 44px; 
 }
-.desktop-nav > ul{
+.navbar img{
+    height: 60px;
+    width: 120px;
+    margin-left: 40px;
+}
+.desktop-nav ul{
     display: flex;
     justify-content: space-between;
     width: min(300px, 40vw);
     margin: 0;
     list-style: none;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.12);
+    background: rgb(40 40 40 / 0.2);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow:
@@ -43,7 +47,6 @@ header{
 .desktop-nav a:hover,
 .desktop-nav a:focus-visible{
     box-shadow:
-        inset 0 1.5px 0 rgb(255 255 255 / 0.65),
         inset 0 -1px 0 rgb(255 255 255 / 0.2),
         inset 0 0 22px rgb(255 255 255 / 0.18);
 }
@@ -63,4 +66,130 @@ header{
 }
 .desktop-nav a:hover::before{
     opacity: 1;
+}
+
+.nav-toggle { display: none; }
+
+/* only while morphing back to the desktop pill */
+.nav-shell.morphing { overflow: hidden; border-radius: 999px; }
+
+/* ---------- compact mode (class is added by mobile-nav.js) ---------- */
+.navbar.compact .desktop-nav {
+    grid-column: 3;
+    justify-self: end;
+    position: relative;
+    width: 52px;
+    height: 52px;
+    z-index: 100;
+}
+.compact .nav-shell {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 26px;
+    background: rgb(40 40 40 / 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        inset 0 -1px 0 rgb(255 255 255 / 0.12),
+        inset 0 0 22px rgb(255 255 255 / 0.18);
+    transition: width .45s cubic-bezier(.34,1.3,.5,1),
+                height .45s cubic-bezier(.34,1.3,.5,1),
+                border-radius .45s ease;
+}
+.compact .nav-shell.open {
+    width: min(220px, 80vw);
+    height: 240px;
+    border-radius: 24px;
+}
+
+/* three lines -> X */
+.compact .nav-toggle {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+.nav-toggle span {
+    position: absolute;
+    left: 15px;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: white;
+    transition: transform .3s ease, opacity .2s;
+}
+.nav-toggle span:nth-child(1) { top: 12px; }
+.nav-toggle span:nth-child(2) { top: 19px; }
+.nav-toggle span:nth-child(3) { top: 26px; }
+.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.open .nav-toggle span:nth-child(2) { opacity: 0; }
+.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.compact .nav-toggle span { 
+    left:9px; 
+    margin: 0;
+}
+.compact .nav-toggle span:nth-child(1) { top: 12px; }
+.compact .nav-toggle span:nth-child(2) { top: 19px; }
+.compact .nav-toggle span:nth-child(3) { top: 26px; }
+/* links */
+.compact .desktop-nav ul {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    width: min(220px, 80vw);
+    box-sizing: border-box;
+    padding: 58px 12px 12px;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, visibility .2s;
+}
+.compact .nav-shell.open ul {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .25s .15s, visibility 0s .15s;
+}
+.compact .desktop-nav a { font-size: 15px; }
+.navbar.compact .nav-toggle {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+}
+.navbar.compact .desktop-nav,
+.compact .nav-shell:not(.open),
+.compact .nav-toggle {
+    width: var(--ball);
+    height: var(--ball);
+}
+
+.nav-shell.no-transition { transition: none; }
+
+.navbar.compact .nav-shell:not(.open) {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .compact .nav-shell, .compact .desktop-nav ul, .nav-toggle span { transition: none !important; }
 }
